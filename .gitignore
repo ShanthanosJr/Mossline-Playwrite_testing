@@ -1,0 +1,14 @@
+node_modules/
+.env
+
+# Playwright output
+/test-results/
+/test-results-demo/
+/playwright-report/
+/playwright-report-demo/
+/reports/
+/blob-report/
+/playwright/.cache/
+
+.DS_Store
+.claude/

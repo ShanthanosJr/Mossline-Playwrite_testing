@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Mossline</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="checkout">
+  <header class="site-header" id="site-header"></header>
+  <main>
+
+    <div class="wrap page">
+      <div class="eyebrow"><span>(04)</span><span>Checkout</span></div>
+      <h1>Checkout</h1>
+      <div id="checkout-root" class="cart-layout" hidden>
+        <form id="checkout-form" class="stack" novalidate hidden>
+          <div class="form-alert" id="form-alert" role="alert"></div>
+          <fieldset>
+            <legend>Shipping details</legend>
+            <div class="checkout-grid">
+          <div class="field span-2">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" aria-describedby="err-fullName" autocomplete="name">
+            <p class="field-error" id="err-fullName"></p>
+          </div>
+          <div class="field span-2">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" aria-describedby="err-email" autocomplete="email">
+            <p class="field-error" id="err-email"></p>
+          </div>
+          <div class="field span-2">
+            <label for="address">Street address</label>
+            <input id="address" name="address" type="text" aria-describedby="err-address" autocomplete="street-address">
+            <p class="field-error" id="err-address"></p>
+          </div>
+          <div class="field ">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" aria-describedby="err-city" autocomplete="address-level2">
+            <p class="field-error" id="err-city"></p>
+          </div>
+          <div class="field ">
+            <label for="postalCode">Postal code</label>
+            <input id="postalCode" name="postalCode" type="text" aria-describedby="err-postalCode" autocomplete="postal-code" inputmode="numeric">
+            <p class="field-error" id="err-postalCode"></p>
+          </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Payment</legend>
+            <p class="notice" data-testid="payment-notice"><strong>Demo store — no payment is collected.</strong> No card details are requested and orders are simulated.</p>
+          </fieldset>
+          <button class="btn btn-primary" type="submit">Place order</button>
+        </form>
+        <aside class="summary" data-testid="order-summary"></aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>© Mossline Studio — goods for slow mornings and long walks.</span><span>Demo storefront for the CommerceQA test suite · no real orders, payments or personal data.</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

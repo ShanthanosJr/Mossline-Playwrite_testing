@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — Mossline</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="shop">
+  <header class="site-header" id="site-header"></header>
+  <main>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span>(01)</span><span>New season · Autumn edit</span></div>
+          <h1>Goods that get better with use.</h1>
+          <p>Mossline gathers hard-wearing kitchenware, desk tools and trail gear from small workshops — chosen to be used daily and kept for years.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">Browse the collection</a>
+            <span class="hero-note">Free shipping on orders over $150</span>
+          </div>
+        </div>
+        <div class="hero-collage" aria-hidden="true">
+          <img src="/images/products/p-007.svg" alt="">
+          <img src="/images/products/p-003.svg" alt="">
+          <img src="/images/products/p-009.svg" alt="">
+          <img src="/images/products/p-001.svg" alt="">
+        </div>
+      </div>
+    </section>
+    <section class="values" aria-label="Why Mossline">
+      <div class="wrap values-grid">
+        <div><span class="value-num">01.</span><h2>Made to be used</h2><p>Every piece is tested in a real kitchen, desk or trail before it reaches the shop.</p></div>
+        <div><span class="value-num">02.</span><h2>Small workshops</h2><p>We buy in short runs from independent makers and pay them up front.</p></div>
+        <div><span class="value-num">03.</span><h2>Repair, don't replace</h2><p>Spare parts and repair guides for everything we sell, for as long as we sell it.</p></div>
+      </div>
+    </section>
+    <section class="wrap" id="catalog" aria-label="Catalog">
+      <div class="section-head"><div class="eyebrow"><span>(02)</span><span>The collection</span></div><h2>Shop everything</h2></div>
+      <form class="toolbar" id="catalog-form" role="search">
+        <label for="search">Search products</label>
+        <input id="search" name="q" type="search" placeholder="Search products…" autocomplete="off">
+        <label for="category">Category</label>
+        <select id="category" name="category"><option value="">All categories</option></select>
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </form>
+      <p class="result-meta" role="status" data-testid="result-count"></p>
+      <ul class="grid" aria-label="Products" data-testid="product-grid"></ul>
+      <div style="height:96px"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>© Mossline Studio — goods for slow mornings and long walks.</span><span>Demo storefront for the CommerceQA test suite · no real orders, payments or personal data.</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

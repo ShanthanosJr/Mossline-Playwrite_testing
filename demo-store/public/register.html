@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account — Mossline</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="register">
+  <header class="site-header" id="site-header"></header>
+  <main>
+
+    <div class="wrap page">
+      <div class="auth-card">
+        <div class="eyebrow"><span>(02)</span><span>Account</span></div>
+        <h1>Create account</h1>
+        <form id="register-form" class="stack" novalidate>
+          <div class="form-alert" id="form-alert" role="alert"></div>
+          <div class="field ">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" aria-describedby="err-name" autocomplete="name">
+            <p class="field-error" id="err-name"></p>
+          </div>
+          <div class="field ">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" aria-describedby="err-email" autocomplete="email">
+            <p class="field-error" id="err-email"></p>
+          </div>
+          <div class="field ">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" aria-describedby="err-password" autocomplete="new-password">
+            <p class="field-error" id="err-password"></p>
+          </div>
+          <div class="field ">
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" aria-describedby="err-confirmPassword" autocomplete="new-password">
+            <p class="field-error" id="err-confirmPassword"></p>
+          </div>
+          <button class="btn btn-primary" type="submit">Create account</button>
+          <p class="muted">Already have an account? <a href="/login">Sign in</a></p>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>© Mossline Studio — goods for slow mornings and long walks.</span><span>Demo storefront for the CommerceQA test suite · no real orders, payments or personal data.</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

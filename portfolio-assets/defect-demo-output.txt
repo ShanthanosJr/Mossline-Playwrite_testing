@@ -1,0 +1,57 @@
+$ npm run test:demo-defect
+
+Running 3 tests using 3 workers
+
+  ✓  2 [chromium] › demo/free-shipping-defect.spec.ts:47:3 › Defect demo: free-shipping boundary › DEMO-03 control: a $151.00 cart ships free (573ms)
+  ✓  1 [chromium] › demo/free-shipping-defect.spec.ts:38:3 › Defect demo: free-shipping boundary › DEMO-02 control: a $149.00 cart is charged shipping (618ms)
+  ✘  3 [chromium] › demo/free-shipping-defect.spec.ts:26:3 › Defect demo: free-shipping boundary › DEMO-01 a cart of exactly $150.00 qualifies for free shipping (7.8s)
+
+
+  1) [chromium] › demo/free-shipping-defect.spec.ts:26:3 › Defect demo: free-shipping boundary › DEMO-01 a cart of exactly $150.00 qualifies for free shipping 
+
+    Error: policy: orders of $150.00 or more ship free
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('cart-shipping')
+    Expected: "Free"
+    Received: "$9.95"
+    Timeout:  7000ms
+
+    Call log:
+      - policy: orders of $150.00 or more ship free getByTestId('cart-shipping') with timeout 7000ms
+      - waiting for getByTestId('cart-shipping')
+        18 × locator resolved to <dd data-testid="cart-shipping">$9.95</dd>
+           - unexpected value "$9.95"
+
+
+      32 |
+      33 |     // Fails: the application shows "$9.95" here.
+    > 34 |     await expect(cartPage.shipping, 'policy: orders of $150.00 or more ship free').toHaveText('Free');
+         |                                                                                    ^
+      35 |     await expect(cartPage.total).toHaveText('$150.00');
+      36 |   });
+      37 |
+        at demo/free-shipping-defect.spec.ts:34:84
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-demo/free-shipping-defect-Defec-fd6a2-qualifies-for-free-shipping-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-demo/free-shipping-defect-Defec-fd6a2-qualifies-for-free-shipping-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-demo/free-shipping-defect-Defec-fd6a2-qualifies-for-free-shipping-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-demo/free-shipping-defect-Defec-fd6a2-qualifies-for-free-shipping-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-demo/free-shipping-defect-Defec-fd6a2-qualifies-for-free-shipping-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › demo/free-shipping-defect.spec.ts:26:3 › Defect demo: free-shipping boundary › DEMO-01 a cart of exactly $150.00 qualifies for free shipping 
+  2 passed (8.4s)

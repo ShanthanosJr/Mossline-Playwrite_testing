@@ -1,0 +1,89 @@
+name: CommerceQA E2E
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_defect_demo:
+        description: 'Also run the deliberately failing defect demo suite'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: E2E (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps ${{ matrix.project }}
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npx playwright test --project=${{ matrix.project }}
+        env:
+          # Test-only credentials for the in-memory demo store. For a real staging app,
+          # store these as repository secrets instead: ${{ secrets.TEST_USER_PASSWORD }}
+          TEST_USER_EMAIL: demo@commerceqa.test
+          TEST_USER_PASSWORD: Demo@12345
+
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: |
+            playwright-report/
+            reports/
+          retention-days: 14
+
+      - name: Upload failure artefacts (traces, videos, screenshots)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.project }}
+          path: test-results/
+          retention-days: 7
+
+  defect-demo:
+    name: Defect demo (expected to fail)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_defect_demo }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:demo-defect
+      - name: Upload defect report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-defect-demo
+          path: playwright-report-demo/
