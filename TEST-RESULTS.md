@@ -5,8 +5,21 @@ output of the final runs is saved in [`portfolio-assets/test-run-output.txt`](po
 and [`portfolio-assets/defect-demo-output.txt`](portfolio-assets/defect-demo-output.txt).
 
 **Environment:** macOS (Darwin 25.5), Node.js 24.6.0, Playwright 1.65.1, local demo store, 4 workers.
-**Not yet run:** GitHub Actions. The workflow is in place, but this project has not been pushed to GitHub yet, so no
-CI results exist.
+## GitHub Actions — first CI run
+
+[Run 46160022440](https://github.com/ShanthanosJr/Mossline-Playwrite_testing/actions/runs/46160022440), triggered by
+the initial push to `main` on 2026-11-28 (ubuntu-latest, Node 22, one job per browser):
+
+| Job | Result | Duration |
+| --- | --- | --- |
+| E2E (chromium) | ✅ Success | 35 s |
+| E2E (firefox) | ✅ Success | 72 s |
+| E2E (webkit) | ✅ Success | 52 s |
+| Defect demo | Skipped (runs only on manual dispatch) | — |
+
+Durations are job wall-clock times (install + type-check + tests), taken from the GitHub API. Job-level status only:
+whether any test needed its single CI retry (reported as "flaky") is visible in each job's `playwright-report-<browser>`
+artefact, which was not inspected here.
 
 ## Main regression suite — `npx playwright test`
 
