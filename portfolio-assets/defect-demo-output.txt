@@ -2,9 +2,9 @@ $ npm run test:demo-defect
 
 Running 3 tests using 3 workers
 
-  ✓  2 [chromium] › demo/free-shipping-defect.spec.ts:47:3 › Defect demo: free-shipping boundary › DEMO-03 control: a $151.00 cart ships free (573ms)
-  ✓  1 [chromium] › demo/free-shipping-defect.spec.ts:38:3 › Defect demo: free-shipping boundary › DEMO-02 control: a $149.00 cart is charged shipping (618ms)
-  ✘  3 [chromium] › demo/free-shipping-defect.spec.ts:26:3 › Defect demo: free-shipping boundary › DEMO-01 a cart of exactly $150.00 qualifies for free shipping (7.8s)
+  ✓  2 [chromium] › demo/free-shipping-defect.spec.ts:47:3 › Defect demo: free-shipping boundary › DEMO-03 control: a $151.00 cart ships free (512ms)
+  ✓  3 [chromium] › demo/free-shipping-defect.spec.ts:38:3 › Defect demo: free-shipping boundary › DEMO-02 control: a $149.00 cart is charged shipping (540ms)
+  ✘  1 [chromium] › demo/free-shipping-defect.spec.ts:26:3 › Defect demo: free-shipping boundary › DEMO-01 a cart of exactly $150.00 qualifies for free shipping (7.7s)
 
 
   1) [chromium] › demo/free-shipping-defect.spec.ts:26:3 › Defect demo: free-shipping boundary › DEMO-01 a cart of exactly $150.00 qualifies for free shipping 
@@ -54,4 +54,4 @@ Running 3 tests using 3 workers
 
   1 failed
     [chromium] › demo/free-shipping-defect.spec.ts:26:3 › Defect demo: free-shipping boundary › DEMO-01 a cart of exactly $150.00 qualifies for free shipping 
-  2 passed (8.4s)
+  2 passed (8.3s)

@@ -12,3 +12,11 @@ node_modules/
 
 .DS_Store
 .claude/
+
+# Ad video: generated footage, audio and renders (rebuild with marketing/ad-video/build.mjs)
+/marketing/ad-video/build/
+/marketing/ad-video/out/
+/marketing
+
+# Fiverr document page previews (regenerate with marketing/fiverr-docs/render.mjs)
+/marketing/fiverr-docs/out/preview/
