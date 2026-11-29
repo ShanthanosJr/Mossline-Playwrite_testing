@@ -34,7 +34,7 @@ export async function signInViaApi(page: Page, user: TestUser): Promise<void> {
   const response = await page.request.post('/api/auth/login', {
     data: { email: user.email, password: user.password },
   });
-  expect(response.ok(), `API sign-in failed with HTTP ${response.status()}`).toBeTruthy();
+  expect(response.status(), 'API sign-in returns HTTP 200').toBe(200);
 }
 
 export { expect };
